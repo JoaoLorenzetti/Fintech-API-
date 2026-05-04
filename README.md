@@ -6,6 +6,17 @@
 [![Node.js](https://img.shields.io/badge/Node.js-20+-green?logo=node.js)](https://nodejs.org/)
 [![Prisma](https://img.shields.io/badge/Prisma-5.10-teal?logo=prisma)](https://www.prisma.io/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-blue?logo=postgresql)](https://www.postgresql.org/)
+[![Deploy](https://img.shields.io/badge/deploy-railway-blueviolet?logo=railway)](https://fintech-api-production-b9cc.up.railway.app)
+
+---
+
+## 🔗 Links
+
+| | |
+|---|---|
+| 🚀 **API em produção** | https://fintech-api-production-b9cc.up.railway.app |
+| 📚 **Documentação Swagger** | https://fintech-api-production-b9cc.up.railway.app/api-docs |
+| 💻 **Repositório** | https://github.com/JoaoLorenzetti/Fintech-API- |
 
 ---
 
@@ -48,7 +59,7 @@
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/yourusername/fintech-api.git
+git clone https://github.com/JoaoLorenzetti/Fintech-API-.git
 cd fintech-api
 ```
 
@@ -103,7 +114,7 @@ The API will be running at `http://localhost:3000` 🎉
 | POST | `/api/v1/wallet/transfer` | Transfer to another user | ✅ |
 | GET | `/api/v1/wallet/transactions` | Get transaction history | ✅ |
 
-> Full interactive docs available at `http://localhost:3000/api-docs`
+> Full interactive docs available at [`/api-docs`](https://fintech-api-production-b9cc.up.railway.app/api-docs)
 
 ---
 
