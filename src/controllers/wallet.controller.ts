@@ -5,12 +5,12 @@ import { WalletService } from '../services/wallet.service';
 const walletService = new WalletService();
 
 const depositSchema = z.object({
-  amount: z.number().positive('Amount must be positive'),
+  amount: z.number().positive('O valor deve ser positivo'),
 });
 
 const transferSchema = z.object({
-  receiverEmail: z.string().email('Invalid receiver email'),
-  amount: z.number().positive('Amount must be positive'),
+  receiverEmail: z.string().email('E-mail do destinatário inválido'),
+  amount: z.number().positive('O valor deve ser positivo'),
   description: z.string().max(255).optional(),
 });
 

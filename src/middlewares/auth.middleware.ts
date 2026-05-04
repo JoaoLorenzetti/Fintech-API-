@@ -20,14 +20,14 @@ export const authenticate = (req: Request, res: Response, next: NextFunction): v
     const authHeader = req.headers.authorization;
 
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      throw new AppError('Authentication token is required', 401);
+      throw new AppError('Token de autenticação é obrigatório', 401);
     }
 
     const token = authHeader.split(' ')[1];
     const secret = process.env.JWT_SECRET;
 
     if (!secret) {
-      throw new AppError('Server configuration error', 500, false);
+      throw new AppError('Erro de configuração do servidor', 500, false);
     }
 
     const decoded = jwt.verify(token, secret) as JwtPayload;
@@ -35,7 +35,7 @@ export const authenticate = (req: Request, res: Response, next: NextFunction): v
     next();
   } catch (error) {
     if (error instanceof jwt.JsonWebTokenError) {
-      next(new AppError('Invalid or expired token', 401));
+      next(new AppError('Token inválido ou expirado', 401));
     } else {
       next(error);
     }

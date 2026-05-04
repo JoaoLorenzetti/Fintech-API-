@@ -8,8 +8,8 @@ const authController = new AuthController();
  * @swagger
  * /auth/register:
  *   post:
- *     summary: Register a new user
- *     tags: [Auth]
+ *     summary: Cadastrar um novo usuário
+ *     tags: [Autenticação]
  *     security: []
  *     requestBody:
  *       required: true
@@ -21,18 +21,18 @@ const authController = new AuthController();
  *             properties:
  *               name:
  *                 type: string
- *                 example: John Doe
+ *                 example: João Silva
  *               email:
  *                 type: string
- *                 example: john@example.com
+ *                 example: joao@exemplo.com
  *               password:
  *                 type: string
- *                 example: strongpassword123
+ *                 example: senhaforte123
  *     responses:
  *       201:
- *         description: User registered successfully with wallet created
+ *         description: Usuário cadastrado com sucesso e carteira criada automaticamente
  *       409:
- *         description: Email already in use
+ *         description: E-mail já está em uso
  */
 router.post('/register', (req, res, next) => authController.register(req, res, next));
 
@@ -40,8 +40,8 @@ router.post('/register', (req, res, next) => authController.register(req, res, n
  * @swagger
  * /auth/login:
  *   post:
- *     summary: Login and get JWT token
- *     tags: [Auth]
+ *     summary: Fazer login e obter token JWT
+ *     tags: [Autenticação]
  *     security: []
  *     requestBody:
  *       required: true
@@ -53,15 +53,15 @@ router.post('/register', (req, res, next) => authController.register(req, res, n
  *             properties:
  *               email:
  *                 type: string
- *                 example: john@example.com
+ *                 example: joao@exemplo.com
  *               password:
  *                 type: string
- *                 example: strongpassword123
+ *                 example: senhaforte123
  *     responses:
  *       200:
- *         description: Login successful, returns JWT token
+ *         description: Login realizado com sucesso, retorna token JWT
  *       401:
- *         description: Invalid credentials
+ *         description: Credenciais inválidas
  */
 router.post('/login', (req, res, next) => authController.login(req, res, next));
 

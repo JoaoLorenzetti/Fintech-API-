@@ -19,7 +19,7 @@ export class WalletService {
     });
 
     if (!wallet) {
-      throw new AppError('Wallet not found', 404);
+      throw new AppError('Carteira não encontrada', 404);
     }
 
     return {
@@ -30,7 +30,7 @@ export class WalletService {
 
   async deposit(userId: string, amount: number) {
     if (amount <= 0) {
-      throw new AppError('Deposit amount must be greater than zero', 400);
+      throw new AppError('O valor do depósito deve ser maior que zero', 400);
     }
 
     const wallet = await prisma.wallet.update({
@@ -45,7 +45,7 @@ export class WalletService {
 
   async transfer(data: TransferInput) {
     if (data.amount <= 0) {
-      throw new AppError('Transfer amount must be greater than zero', 400);
+      throw new AppError('O valor da transferência deve ser maior que zero', 400);
     }
 
     // Find receiver by email
@@ -55,7 +55,7 @@ export class WalletService {
     });
 
     if (!receiverUser || !receiverUser.wallet) {
-      throw new AppError('Receiver not found', 404);
+      throw new AppError('Destinatário não encontrado', 404);
     }
 
     // Find sender wallet
@@ -64,17 +64,17 @@ export class WalletService {
     });
 
     if (!senderWallet) {
-      throw new AppError('Sender wallet not found', 404);
+      throw new AppError('Carteira do remetente não encontrada', 404);
     }
 
     if (senderWallet.userId === receiverUser.wallet.userId) {
-      throw new AppError('Cannot transfer to yourself', 400);
+      throw new AppError('Não é possível transferir para você mesmo', 400);
     }
 
     const transferAmount = new Decimal(data.amount);
 
     if (senderWallet.balance.lessThan(transferAmount)) {
-      throw new AppError('Insufficient funds', 422);
+      throw new AppError('Saldo insuficiente', 422);
     }
 
     // Execute transfer atomically with ACID guarantees
@@ -87,7 +87,7 @@ export class WalletService {
 
       // Ensure balance doesn't go negative (double-check inside transaction)
       if (updatedSender.balance.lessThan(0)) {
-        throw new AppError('Insufficient funds', 422);
+        throw new AppError('Saldo insuficiente', 422);
       }
 
       // Credit to receiver
@@ -121,7 +121,7 @@ export class WalletService {
     const wallet = await prisma.wallet.findUnique({ where: { userId } });
 
     if (!wallet) {
-      throw new AppError('Wallet not found', 404);
+      throw new AppError('Carteira não encontrada', 404);
     }
 
     const skip = (page - 1) * limit;

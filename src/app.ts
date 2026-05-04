@@ -13,7 +13,7 @@ app.use(express.json());
 // Swagger docs
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
-// Health check
+// Rota de saúde do servidor
 app.get('/health', (req, res) => {
   res.status(200).json({ status: 'ok', timestamp: new Date().toISOString() });
 });
@@ -22,9 +22,9 @@ app.get('/health', (req, res) => {
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/wallet', walletRoutes);
 
-// 404 handler
+// Handler de rota não encontrada
 app.use((req, res) => {
-  res.status(404).json({ status: 'error', message: 'Route not found' });
+  res.status(404).json({ status: 'erro', message: 'Rota não encontrada' });
 });
 
 // Error handler (must be last)

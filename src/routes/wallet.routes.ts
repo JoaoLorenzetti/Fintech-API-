@@ -11,15 +11,15 @@ router.use(authenticate);
  * @swagger
  * /wallet/balance:
  *   get:
- *     summary: Get current wallet balance
- *     tags: [Wallet]
+ *     summary: Consultar saldo da carteira
+ *     tags: [Carteira]
  *     security:
  *       - bearerAuth: []
  *     responses:
  *       200:
- *         description: Wallet balance retrieved successfully
+ *         description: Saldo retornado com sucesso
  *       401:
- *         description: Unauthorized
+ *         description: Não autorizado
  */
 router.get('/balance', (req, res, next) => walletController.getBalance(req, res, next));
 
@@ -27,8 +27,8 @@ router.get('/balance', (req, res, next) => walletController.getBalance(req, res,
  * @swagger
  * /wallet/deposit:
  *   post:
- *     summary: Deposit funds into wallet
- *     tags: [Wallet]
+ *     summary: Depositar fundos na carteira
+ *     tags: [Carteira]
  *     security:
  *       - bearerAuth: []
  *     requestBody:
@@ -44,9 +44,9 @@ router.get('/balance', (req, res, next) => walletController.getBalance(req, res,
  *                 example: 500.00
  *     responses:
  *       200:
- *         description: Deposit successful
+ *         description: Depósito realizado com sucesso
  *       400:
- *         description: Invalid amount
+ *         description: Valor inválido
  */
 router.post('/deposit', (req, res, next) => walletController.deposit(req, res, next));
 
@@ -54,8 +54,8 @@ router.post('/deposit', (req, res, next) => walletController.deposit(req, res, n
  * @swagger
  * /wallet/transfer:
  *   post:
- *     summary: Transfer funds to another user
- *     tags: [Wallet]
+ *     summary: Transferir fundos para outro usuário
+ *     tags: [Carteira]
  *     security:
  *       - bearerAuth: []
  *     requestBody:
@@ -68,20 +68,20 @@ router.post('/deposit', (req, res, next) => walletController.deposit(req, res, n
  *             properties:
  *               receiverEmail:
  *                 type: string
- *                 example: jane@example.com
+ *                 example: maria@exemplo.com
  *               amount:
  *                 type: number
  *                 example: 150.00
  *               description:
  *                 type: string
- *                 example: Reimbursement for dinner
+ *                 example: Reembolso do jantar
  *     responses:
  *       200:
- *         description: Transfer completed successfully
+ *         description: Transferência realizada com sucesso
  *       422:
- *         description: Insufficient funds
+ *         description: Saldo insuficiente
  *       404:
- *         description: Receiver not found
+ *         description: Destinatário não encontrado
  */
 router.post('/transfer', (req, res, next) => walletController.transfer(req, res, next));
 
@@ -89,8 +89,8 @@ router.post('/transfer', (req, res, next) => walletController.transfer(req, res,
  * @swagger
  * /wallet/transactions:
  *   get:
- *     summary: Get transaction history (paginated)
- *     tags: [Wallet]
+ *     summary: Histórico de transações (paginado)
+ *     tags: [Carteira]
  *     security:
  *       - bearerAuth: []
  *     parameters:
@@ -106,7 +106,7 @@ router.post('/transfer', (req, res, next) => walletController.transfer(req, res,
  *           default: 10
  *     responses:
  *       200:
- *         description: Transaction history with pagination
+ *         description: Histórico de transações com paginação
  */
 router.get('/transactions', (req, res, next) => walletController.getTransactionHistory(req, res, next));
 

@@ -21,7 +21,7 @@ export class AuthService {
     });
 
     if (existingUser) {
-      throw new AppError('Email already in use', 409);
+      throw new AppError('E-mail já está em uso', 409);
     }
 
     const hashedPassword = await bcrypt.hash(data.password, 12);
@@ -64,13 +64,13 @@ export class AuthService {
     });
 
     if (!user) {
-      throw new AppError('Invalid credentials', 401);
+      throw new AppError('Credenciais inválidas', 401);
     }
 
     const passwordMatch = await bcrypt.compare(data.password, user.password);
 
     if (!passwordMatch) {
-      throw new AppError('Invalid credentials', 401);
+      throw new AppError('Credenciais inválidas', 401);
     }
 
     const token = this.generateToken(user.id, user.email);
@@ -90,7 +90,7 @@ export class AuthService {
     const expiresIn = process.env.JWT_EXPIRES_IN || '7d';
 
     if (!secret) {
-      throw new AppError('Server configuration error', 500, false);
+      throw new AppError('Erro de configuração do servidor', 500, false);
     }
 
     return jwt.sign({ userId, email }, secret, { expiresIn } as jwt.SignOptions);

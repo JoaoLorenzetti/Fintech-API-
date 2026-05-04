@@ -8,32 +8,32 @@ export const errorHandler = (
   res: Response,
   next: NextFunction
 ): void => {
-  // Zod validation errors
+  // Erros de validação do Zod
   if (err instanceof ZodError) {
     res.status(400).json({
-      status: 'error',
-      message: 'Validation failed',
+      status: 'erro',
+      message: 'Dados inválidos',
       errors: err.errors.map((e) => ({
-        field: e.path.join('.'),
-        message: e.message,
+        campo: e.path.join('.'),
+        mensagem: e.message,
       })),
     });
     return;
   }
 
-  // Known operational errors
+  // Erros operacionais conhecidos
   if (err instanceof AppError) {
     res.status(err.statusCode).json({
-      status: 'error',
+      status: 'erro',
       message: err.message,
     });
     return;
   }
 
-  // Unknown errors
-  console.error('Unexpected error:', err);
+  // Erros desconhecidos (bugs)
+  console.error('Erro inesperado:', err);
   res.status(500).json({
-    status: 'error',
-    message: 'Internal server error',
+    status: 'erro',
+    message: 'Erro interno do servidor',
   });
 };

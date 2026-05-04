@@ -1,6 +1,6 @@
 # 💸 Fintech API
 
-> A production-ready RESTful API simulating a digital wallet system with real-time fund transfers, JWT authentication, and ACID-compliant transactions.
+> API RESTful de carteira digital com transferências em tempo real, autenticação JWT e transações ACID — desenvolvida com Node.js, TypeScript e Prisma.
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.3-blue?logo=typescript)](https://www.typescriptlang.org/)
 [![Node.js](https://img.shields.io/badge/Node.js-20+-green?logo=node.js)](https://nodejs.org/)
@@ -20,164 +20,164 @@
 
 ---
 
-## ✨ Features
+## ✨ Funcionalidades
 
-- 🔐 **JWT Authentication** — Secure register/login with bcrypt password hashing
-- 💼 **Digital Wallet** — Automatic wallet creation upon user registration
-- 💸 **Fund Transfers** — ACID-compliant transfers with rollback on failure
-- 🛡️ **Input Validation** — Request validation with Zod schemas
-- 📄 **Swagger Docs** — Interactive API documentation at `/api-docs`
-- 🧪 **Unit Tests** — Jest test suite with mocked Prisma layer
-- 📦 **Clean Architecture** — Separated Controllers, Services, and Routes
+- 🔐 **Autenticação JWT** — Cadastro e login seguros com senha criptografada via bcrypt
+- 💼 **Carteira Digital** — Criação automática de carteira ao registrar um usuário
+- 💸 **Transferências** — Transferências com garantia ACID e rollback automático em caso de falha
+- 🛡️ **Validação de Dados** — Validação de todas as requisições com Zod
+- 📄 **Documentação Swagger** — Documentação interativa disponível em `/api-docs`
+- 🧪 **Testes Unitários** — Testes com Jest e mock da camada do Prisma
+- 📦 **Arquitetura em Camadas** — Controllers, Services e Routes separados por responsabilidade
 
 ---
 
-## 🛠️ Tech Stack
+## 🛠️ Tecnologias Utilizadas
 
-| Layer | Technology |
+| Camada | Tecnologia |
 |---|---|
 | Runtime | Node.js 20+ |
-| Language | TypeScript 5.3 |
+| Linguagem | TypeScript 5.3 |
 | Framework | Express.js |
 | ORM | Prisma 5 |
-| Database | PostgreSQL |
-| Auth | JWT + bcryptjs |
-| Validation | Zod |
-| Testing | Jest + ts-jest |
-| Docs | Swagger / OpenAPI 3.0 |
+| Banco de Dados | PostgreSQL |
+| Autenticação | JWT + bcryptjs |
+| Validação | Zod |
+| Testes | Jest + ts-jest |
+| Documentação | Swagger / OpenAPI 3.0 |
 
 ---
 
-## 🚀 Getting Started
+## 🚀 Como Rodar Localmente
 
-### Prerequisites
+### Pré-requisitos
 
 - Node.js 20+
-- PostgreSQL running locally or via Docker
-- npm or yarn
+- PostgreSQL rodando localmente ou via Docker
+- npm ou yarn
 
-### 1. Clone the repository
+### 1. Clone o repositório
 
 ```bash
 git clone https://github.com/JoaoLorenzetti/Fintech-API-.git
 cd fintech-api
 ```
 
-### 2. Install dependencies
+### 2. Instale as dependências
 
 ```bash
 npm install
 ```
 
-### 3. Configure environment variables
+### 3. Configure as variáveis de ambiente
 
 ```bash
 cp .env.example .env
-# Edit .env with your DATABASE_URL and JWT_SECRET
+# Edite o .env com sua DATABASE_URL e JWT_SECRET
 ```
 
-### 4. Run database migrations
+### 4. Execute as migrations do banco
 
 ```bash
 npm run prisma:migrate
 ```
 
-### 5. Start the server
+### 5. Inicie o servidor
 
 ```bash
-# Development (with hot reload)
+# Desenvolvimento (com hot reload)
 npm run dev
 
-# Production
+# Produção
 npm run build && npm start
 ```
 
-The API will be running at `http://localhost:3000` 🎉
+A API estará disponível em `http://localhost:3000` 🎉
 
 ---
 
-## 📚 API Endpoints
+## 📚 Endpoints
 
-### Auth
+### Autenticação
 
-| Method | Endpoint | Description | Auth |
+| Método | Endpoint | Descrição | Auth |
 |---|---|---|---|
-| POST | `/api/v1/auth/register` | Register new user | ❌ |
-| POST | `/api/v1/auth/login` | Login and get token | ❌ |
+| POST | `/api/v1/auth/register` | Cadastrar novo usuário | ❌ |
+| POST | `/api/v1/auth/login` | Login e obter token JWT | ❌ |
 
-### Wallet
+### Carteira
 
-| Method | Endpoint | Description | Auth |
+| Método | Endpoint | Descrição | Auth |
 |---|---|---|---|
-| GET | `/api/v1/wallet/balance` | Get current balance | ✅ |
-| POST | `/api/v1/wallet/deposit` | Deposit funds | ✅ |
-| POST | `/api/v1/wallet/transfer` | Transfer to another user | ✅ |
-| GET | `/api/v1/wallet/transactions` | Get transaction history | ✅ |
+| GET | `/api/v1/wallet/balance` | Consultar saldo | ✅ |
+| POST | `/api/v1/wallet/deposit` | Depositar fundos | ✅ |
+| POST | `/api/v1/wallet/transfer` | Transferir para outro usuário | ✅ |
+| GET | `/api/v1/wallet/transactions` | Histórico de transações | ✅ |
 
-> Full interactive docs available at [`/api-docs`](https://fintech-api-production-b9cc.up.railway.app/api-docs)
+> Documentação interativa completa disponível em [`/api-docs`](https://fintech-api-production-b9cc.up.railway.app/api-docs)
 
 ---
 
-## 🔒 How ACID Transactions Work Here
+## 🔒 Como Funcionam as Transações ACID
 
-When a transfer is made, the following steps happen inside a **single database transaction**:
+Ao realizar uma transferência, os seguintes passos acontecem dentro de uma **única transação no banco**:
 
-1. Deduct the amount from the sender's wallet
-2. Check that the sender's balance didn't go negative (double-check inside the tx)
-3. Credit the amount to the receiver's wallet
-4. Create a `Transaction` record with status `COMPLETED`
+1. Debita o valor da carteira do remetente
+2. Verifica novamente se o saldo não ficou negativo (proteção contra concorrência)
+3. Credita o valor na carteira do destinatário
+4. Registra a transação com status `COMPLETED`
 
-If **any** step fails, Prisma automatically **rolls back** all changes — ensuring no money is lost or duplicated.
+Se **qualquer** etapa falhar, o Prisma faz **rollback automático** de tudo — nenhum valor é perdido ou duplicado.
 
 ```typescript
-const transaction = await prisma.$transaction(async (tx) => {
-  // 1. Deduct from sender (with balance check)
-  // 2. Credit to receiver
-  // 3. Record transaction
-  // If anything throws → full rollback ✅
+const transacao = await prisma.$transaction(async (tx) => {
+  // 1. Débito do remetente (com verificação de saldo)
+  // 2. Crédito ao destinatário
+  // 3. Registro da transação
+  // Se qualquer erro ocorrer → rollback total ✅
 });
 ```
 
 ---
 
-## 🧪 Running Tests
+## 🧪 Rodando os Testes
 
 ```bash
-# Run all tests
+# Rodar todos os testes
 npm test
 
-# With coverage report
+# Com relatório de cobertura
 npm test -- --coverage
 ```
 
 ---
 
-## 📁 Project Structure
+## 📁 Estrutura do Projeto
 
 ```
 fintech-api/
 ├── prisma/
-│   └── schema.prisma         # Database models (User, Wallet, Transaction)
+│   └── schema.prisma         # Modelos do banco (User, Wallet, Transaction)
 ├── src/
 │   ├── config/
-│   │   ├── database.ts       # Prisma client instance
-│   │   └── swagger.ts        # Swagger/OpenAPI config
+│   │   ├── database.ts       # Instância do Prisma Client
+│   │   └── swagger.ts        # Configuração do Swagger/OpenAPI
 │   ├── controllers/
 │   │   ├── auth.controller.ts
 │   │   └── wallet.controller.ts
 │   ├── middlewares/
-│   │   ├── auth.middleware.ts         # JWT verification
-│   │   └── errorHandler.middleware.ts # Centralized error handling
+│   │   ├── auth.middleware.ts         # Verificação do token JWT
+│   │   └── errorHandler.middleware.ts # Tratamento centralizado de erros
 │   ├── routes/
 │   │   ├── auth.routes.ts
 │   │   └── wallet.routes.ts
 │   ├── services/
-│   │   ├── auth.service.ts    # Business logic for auth
-│   │   └── wallet.service.ts  # Business logic + ACID transfers
+│   │   ├── auth.service.ts    # Regras de negócio de autenticação
+│   │   └── wallet.service.ts  # Regras de negócio + transferências ACID
 │   ├── utils/
-│   │   └── AppError.ts        # Custom error class
-│   ├── app.ts                 # Express app setup
-│   └── index.ts               # Server entry point
+│   │   └── AppError.ts        # Classe de erro customizada
+│   ├── app.ts                 # Configuração do Express
+│   └── index.ts               # Ponto de entrada do servidor
 ├── tests/
 │   ├── auth.service.test.ts
 │   └── wallet.service.test.ts
@@ -189,18 +189,18 @@ fintech-api/
 
 ---
 
-## 📌 What I Learned / Applied
+## 📌 O que Aprendi e Apliquei
 
-- **ACID transactions** with Prisma's `$transaction` to ensure data consistency
-- **JWT authentication** with token-based stateless auth
-- **Layered architecture** separating concerns between controllers and services
-- **Centralized error handling** with a custom `AppError` class
-- **Input validation** using Zod schemas for all endpoints
-- **Unit testing** with Jest and mocking the Prisma client
-- **API documentation** with Swagger/OpenAPI 3.0
+- **Transações ACID** com o `$transaction` do Prisma para garantir consistência financeira
+- **Autenticação JWT** com auth stateless baseada em token
+- **Arquitetura em camadas** separando responsabilidades entre Controllers e Services
+- **Tratamento centralizado de erros** com a classe `AppError`
+- **Validação de entrada** com schemas Zod em todos os endpoints
+- **Testes unitários** com Jest e mock do Prisma Client
+- **Documentação de API** com Swagger/OpenAPI 3.0
 
 ---
 
-## 📄 License
+## 📄 Licença
 
-MIT — feel free to use this project as a portfolio piece or learning reference.
+MIT — sinta-se à vontade para usar como referência de estudo ou portfólio.
